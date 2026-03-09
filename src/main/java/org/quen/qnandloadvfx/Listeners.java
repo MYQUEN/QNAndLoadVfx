@@ -1,4 +1,4 @@
-package org.quen.andloadvfx;
+package org.quen.qnandloadvfx;
 
 import eos.moe.dragoncore.api.ModelAPI;
 import eos.moe.dragoncore.network.PacketSender;
@@ -19,7 +19,7 @@ public class Listeners implements Listener {
     @EventHandler
     public void onPlayerJoinEvent(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        AndLoadVfx.main.getServer().getScheduler().runTaskLaterAsynchronously(AndLoadVfx.main, () -> {
+        QNAndLoadVfx.main.getServer().getScheduler().runTaskLaterAsynchronously(QNAndLoadVfx.main, () -> {
             try {
                 loadModel(player);
                 loadParticle(player);
@@ -32,7 +32,7 @@ public class Listeners implements Listener {
     public static void loadModel(Player player) throws InterruptedException {
         for (String model : Config.entityModelName) {
             Location add = player.getLocation().add(0, Config.config.getLong("generateLocation"), 0);
-            AndLoadVfx.main.getServer().getScheduler().runTask(AndLoadVfx.main, () -> {
+            QNAndLoadVfx.main.getServer().getScheduler().runTask(QNAndLoadVfx.main, () -> {
                 Entity entity = createEntity(player.getWorld(), add);
                 ModelAPI.setEntityModel(player, entity.getUniqueId(), model);
                 removeEntity(entity, Config.config.getLong("removeDelay"));
@@ -56,7 +56,7 @@ public class Listeners implements Listener {
 
     public static void removeEntity(Entity entity, long delay) {
         if (entity != null) {
-            AndLoadVfx.main.getServer().getScheduler().runTaskLater(AndLoadVfx.main, entity::remove, delay);
+            QNAndLoadVfx.main.getServer().getScheduler().runTaskLater(QNAndLoadVfx.main, entity::remove, delay);
         }
     }
 
@@ -74,6 +74,6 @@ public class Listeners implements Listener {
     }
 
     public static void removeParticle(Player player, String uuid, long delay) {
-        AndLoadVfx.main.getServer().getScheduler().runTaskLater(AndLoadVfx.main, () -> PacketSender.removeParticle(player, uuid), delay);
+        QNAndLoadVfx.main.getServer().getScheduler().runTaskLater(QNAndLoadVfx.main, () -> PacketSender.removeParticle(player, uuid), delay);
     }
 }

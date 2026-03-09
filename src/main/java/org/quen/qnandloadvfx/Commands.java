@@ -1,4 +1,4 @@
-package org.quen.andloadvfx;
+package org.quen.qnandloadvfx;
 
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;

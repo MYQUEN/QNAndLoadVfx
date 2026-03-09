@@ -1,4 +1,4 @@
-package org.quen.andloadvfx;
+package org.quen.qnandloadvfx;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -14,13 +14,13 @@ public class Config {
     public static List<String> entityParticleName = new ArrayList<>();
 
     public static YamlConfiguration config;
-    public static File configFile = new File(AndLoadVfx.main.getDataFolder(), "config.yml");
+    public static File configFile = new File(QNAndLoadVfx.main.getDataFolder(), "config.yml");
 
     public static void reload() {
         if (!configFile.exists()) {
-            AndLoadVfx.main.saveResource("config.yml", false);
+            QNAndLoadVfx.main.saveResource("config.yml", false);
         }
-        configFile = new File(AndLoadVfx.main.getDataFolder(), "config.yml");
+        configFile = new File(QNAndLoadVfx.main.getDataFolder(), "config.yml");
         config = YamlConfiguration.loadConfiguration(configFile);
 
         entityModelName.clear();
@@ -46,8 +46,8 @@ public class Config {
     }
 
     public static void reloadModel() {
-        for (Player player : AndLoadVfx.main.getServer().getOnlinePlayers()) {
-            AndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(AndLoadVfx.main, () -> {
+        for (Player player : QNAndLoadVfx.main.getServer().getOnlinePlayers()) {
+            QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
                 try {
                     Listeners.loadModel(player);
                     Listeners.loadParticle(player);

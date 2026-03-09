@@ -1,9 +1,9 @@
-package org.quen.andloadvfx;
+package org.quen.qnandloadvfx;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class AndLoadVfx extends JavaPlugin {
-    public static AndLoadVfx main;
+public final class QNAndLoadVfx extends JavaPlugin {
+    public static QNAndLoadVfx main;
 
     @Override
     public void onEnable() {

@@ -1,6 +1,6 @@
 name: QNAndLoadVfx
 version: 1.0.0
-main: org.quen.andloadvfx.AndLoadVfx
+main: org.quen.qnandloadvfx.QNAndLoadVfx
 load: POSTWORLD
 depend:
   - DragonCore
