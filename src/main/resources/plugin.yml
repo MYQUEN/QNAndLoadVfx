@@ -1,0 +1,13 @@
+name: QNAndLoadVfx
+version: 1.0.0
+main: org.quen.andloadvfx.AndLoadVfx
+load: POSTWORLD
+depend:
+  - DragonCore
+commands:
+  AndLoadVfx:
+    aliases:
+      - qnalv
+    permission: AndLoadVfx.Permission
+    permission-message: 你没有权限
+    usage: §c指令错误

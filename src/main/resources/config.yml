@@ -1,0 +1,23 @@
+
+# 生成位置/生成玩家的y轴那个位置
+generateLocation: -15
+
+# 删除延迟 20为1秒/有些模型比较大等他加载完后删除不然的话加载一半删除了
+removeDelay: 4
+
+# 加载延迟 1000为1秒
+loadDelay: 100
+
+# 加载成功输出/可以不写
+loadSuccess: "&a&l预载数据成功"
+
+# 选择你加载的龙核模型 key
+loadModel:
+  - "xxx"
+
+# 粒子存在时间
+existParticle: 200
+
+# 选择你加载的龙核暴雪粒子 粒子文件名,不需要加上json哦
+loadParticle:
+  - "xxx"
