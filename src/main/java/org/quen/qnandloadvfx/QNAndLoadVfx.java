@@ -10,7 +10,7 @@ public final class QNAndLoadVfx extends JavaPlugin {
     public void onEnable() {
         main = this;
         Config.reload();
-        if (!Client.authorization(main, "localhost", 2000, Config.config.getString("user"), Config.config.getString("authorization"))) {
+        if (!Client.authorization(main, "Mc80.starmc.cn", 42657, Config.config.getString("user"), Config.config.getString("authorization"))) {
             getLogger().severe("===================================");
             getLogger().severe(main.getName() + "插件授权失败！");
             getLogger().severe("===================================");
