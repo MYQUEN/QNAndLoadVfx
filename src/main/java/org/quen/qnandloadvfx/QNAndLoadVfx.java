@@ -2,6 +2,7 @@ package org.quen.qnandloadvfx;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import org.quen.qnandloadvfx.network.Client;
+import org.quen.qnandloadvfx.papi.AndLoadVfxPapi;
 
 public final class QNAndLoadVfx extends JavaPlugin {
     public static QNAndLoadVfx main;
@@ -21,5 +22,6 @@ public final class QNAndLoadVfx extends JavaPlugin {
         }
         main.getServer().getPluginManager().registerEvents(new Listeners(), main);
         main.getCommand("AndLoadVfx").setExecutor(new Commands());
+        new AndLoadVfxPapi().register();
     }
 }

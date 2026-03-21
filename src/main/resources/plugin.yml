@@ -4,6 +4,7 @@ main: org.quen.qnandloadvfx.QNAndLoadVfx
 load: POSTWORLD
 depend:
   - DragonCore
+  - PlaceholderAPI
 commands:
   AndLoadVfx:
     aliases:

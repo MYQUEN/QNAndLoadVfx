@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.List;
 
 public class Config {
-
     public static List<String> entityModelName = new ArrayList<>();
     public static List<String> entityParticleName = new ArrayList<>();
 
