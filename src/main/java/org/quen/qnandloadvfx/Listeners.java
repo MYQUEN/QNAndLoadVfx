@@ -1,6 +1,7 @@
 package org.quen.qnandloadvfx;
 
 import eos.moe.dragoncore.api.ModelAPI;
+import eos.moe.dragoncore.api.gui.event.CustomPacketEvent;
 import eos.moe.dragoncore.network.PacketSender;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -10,9 +11,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 
-import java.util.List;
 import java.util.UUID;
 
 public class Listeners implements Listener {
@@ -20,23 +19,25 @@ public class Listeners implements Listener {
     public static double loadTimeMax;
 
     @EventHandler
-    public void onPlayerJoinEvent(PlayerJoinEvent event) {
+    public void onReloadCache(CustomPacketEvent event) {
+        if (!"DragonCore".equals(event.getIdentifier()) || event.getData().size() != 1)
+            return;
+        if (!"cache_loaded".equals(event.getData().get(0)))
+            return;
         Player player = event.getPlayer();
-        QNAndLoadVfx.main.getServer().getScheduler().runTaskLaterAsynchronously(QNAndLoadVfx.main, () -> {
+        QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
             try {
+                loadTime = 0;
+                loadTimeMax = Config.config.getLong("loadDelay") * Config.config.getStringList("loadModel").size() * Config.config.getStringList("loadParticle").size();
                 loadModel(player);
                 loadParticle(player);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-        }, 20);
+        });
     }
 
     public static void loadModel(Player player) throws InterruptedException {
-        long loadDelay = Config.config.getLong("loadDelay");
-        List<String> loadModel = Config.config.getStringList("loadModel");
-        loadTime = 0;
-        loadTimeMax = loadDelay * loadModel.size();
         for (String model : Config.entityModelName) {
             Location add = player.getLocation().add(0, Config.config.getLong("generateLocation"), 0);
             QNAndLoadVfx.main.getServer().getScheduler().runTask(QNAndLoadVfx.main, () -> {
@@ -44,7 +45,8 @@ public class Listeners implements Listener {
                 ModelAPI.setEntityModel(player, entity.getUniqueId(), model);
                 removeEntity(entity, Config.config.getLong("removeDelay"));
             });
-            Thread.sleep(loadDelay);
+            Thread.sleep(Config.config.getLong("loadDelay"));
+            loadTime += Config.config.getLong("loadDelay");
         }
         String loadSuccess = Config.config.getString("loadSuccess");
         if (loadSuccess != null) {
@@ -63,10 +65,7 @@ public class Listeners implements Listener {
 
     public static void removeEntity(Entity entity, long delay) {
         if (entity != null) {
-            QNAndLoadVfx.main.getServer().getScheduler().runTaskLater(QNAndLoadVfx.main, () -> {
-                entity.remove();
-                loadTime += Config.config.getLong("loadDelay");
-            }, delay);
+            QNAndLoadVfx.main.getServer().getScheduler().runTaskLater(QNAndLoadVfx.main, entity::remove, delay);
         }
     }
 
@@ -74,6 +73,7 @@ public class Listeners implements Listener {
         for (String particle : Config.entityParticleName) {
             createParticle(player, particle, Config.config.getLong("removeDelay"));
             Thread.sleep(Config.config.getLong("loadDelay"));
+            loadTime += Config.config.getLong("loadDelay");
         }
     }
 
