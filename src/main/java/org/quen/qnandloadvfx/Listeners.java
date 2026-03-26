@@ -11,6 +11,7 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.util.UUID;
 
@@ -25,7 +26,7 @@ public class Listeners implements Listener {
         if (!"cache_loaded".equals(event.getData().get(0)))
             return;
         Player player = event.getPlayer();
-        if (Config.config.getBoolean("isReload")){
+        if (Config.config.getBoolean("isReload")) {
             QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
                 try {
                     loadTime = 0;
@@ -36,6 +37,23 @@ public class Listeners implements Listener {
                     throw new RuntimeException(e);
                 }
             });
+        }
+    }
+
+    @EventHandler
+    public void onPlayerJoinEvent(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        if (!Config.config.getBoolean("isReload")) {
+            QNAndLoadVfx.main.getServer().getScheduler().runTaskLaterAsynchronously(QNAndLoadVfx.main, () -> {
+                try {
+                    loadTime = 0;
+                    loadTimeMax = Config.config.getLong("loadDelay") * Config.config.getStringList("loadModel").size() * Config.config.getStringList("loadParticle").size();
+                    loadModel(player);
+                    loadParticle(player);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }, 20);
         }
     }
 
