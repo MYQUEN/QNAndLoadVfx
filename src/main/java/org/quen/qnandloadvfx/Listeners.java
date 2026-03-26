@@ -25,16 +25,18 @@ public class Listeners implements Listener {
         if (!"cache_loaded".equals(event.getData().get(0)))
             return;
         Player player = event.getPlayer();
-        QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
-            try {
-                loadTime = 0;
-                loadTimeMax = Config.config.getLong("loadDelay") * Config.config.getStringList("loadModel").size() * Config.config.getStringList("loadParticle").size();
-                loadModel(player);
-                loadParticle(player);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        if (Config.config.getBoolean("isReload")){
+            QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
+                try {
+                    loadTime = 0;
+                    loadTimeMax = Config.config.getLong("loadDelay") * Config.config.getStringList("loadModel").size() * Config.config.getStringList("loadParticle").size();
+                    loadModel(player);
+                    loadParticle(player);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 
     public static void loadModel(Player player) throws InterruptedException {

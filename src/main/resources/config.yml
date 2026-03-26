@@ -1,6 +1,9 @@
 user: "" #账号
 authorization: "" #授权码
 
+# 是否每次重载龙核配置调用加载
+isReload: false
+
 # 生成位置/生成玩家的y轴那个位置
 generateLocation: -15
 
