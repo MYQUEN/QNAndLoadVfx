@@ -2,7 +2,10 @@ package org.quen.qnandloadvfx.papi;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
 import org.quen.qnandloadvfx.Listeners;
+
+import java.util.UUID;
 
 public class AndLoadVfxPapi extends PlaceholderExpansion {
 
@@ -22,18 +25,23 @@ public class AndLoadVfxPapi extends PlaceholderExpansion {
     }
 
     @Override
-    public String onRequest(OfflinePlayer player, String string) {
+    public String onRequest(OfflinePlayer offlinePlayer, String string) {
         try {
+            Player player = offlinePlayer.getPlayer();
+            if (player == null) return "0";
+            
+            UUID uuid = player.getUniqueId();
             String[] strings = string.split("_");
+            
             if (strings.length == 1) {
                 if (strings[0].equalsIgnoreCase("loadTime")) {
-                    return String.valueOf(Listeners.loadTime);
+                    return String.valueOf(Listeners.loadTime.getOrDefault(uuid, 0.0));
                 }
                 if (strings[0].equalsIgnoreCase("loadTimeMax")) {
-                    return String.valueOf(Listeners.loadTimeMax);
+                    return String.valueOf(Listeners.loadTimeMax.getOrDefault(uuid, 0.0));
                 }
             }
-        } catch (NullPointerException e) {
+        } catch (Exception e) {
             return "0";
         }
         return "0";

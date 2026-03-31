@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.UUID;
 
 public class Config {
     public static List<String> entityModelName = new ArrayList<>();
@@ -40,18 +41,26 @@ public class Config {
         }
 
         entityParticleName.clear();
-        entityModelName.addAll(config.getStringList("loadParticle"));
+        entityParticleName.addAll(config.getStringList("loadParticle"));
+        
+        // 重载时为所有在线玩家重新加载
         reloadModel();
     }
 
     public static void reloadModel() {
         for (Player player : QNAndLoadVfx.main.getServer().getOnlinePlayers()) {
+            // 改为异步，避免阻塞主线程
             QNAndLoadVfx.main.getServer().getScheduler().runTaskAsynchronously(QNAndLoadVfx.main, () -> {
                 try {
+                    UUID uuid = player.getUniqueId();
+                    Listeners.loadTime.put(uuid, 0.0);
+                    Listeners.loadTimeMax.put(uuid, (double) (config.getLong("loadDelay") * 
+                        config.getStringList("loadModel").size() * 
+                        config.getStringList("loadParticle").size()));
                     Listeners.loadModel(player);
                     Listeners.loadParticle(player);
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    e.printStackTrace();
                 }
             });
         }
