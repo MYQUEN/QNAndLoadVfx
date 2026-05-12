@@ -1,6 +1,3 @@
-user: "" #账号
-authorization: "" #授权码
-
 # 是否每次重载龙核配置调用加载
 isReload: false
 
